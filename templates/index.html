@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dream House Finder</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <section class="hero-section">
+      <div class="hero-image">
+        <h1>Discover Your <br /><span>Dream House</span></h1>
+      </div>
+      <form method="post">
+        <div class="search-bar">
+          {% if output %}
+          <h2 style="width: 100%; text-align: center">
+            INR {{output | num_format}}
+            <sub style="font-size: 0.5em">(est.)</sub>
+          </h2>
+          {% endif %}
+          <input
+            type="number"
+            name="Total_Area"
+            id="total_area"
+            placeholder="Enter Area in Sq. Ft (e.g., 1200)"
+            required
+          />
+          <select name="location" id="location">
+            <option value="">Choose City</option>
+            <option value="Agra">Agra</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Delhi">Delhi</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Pune">Pune</option>
+          </select>
+          <select name="bedroom" id="bedroom">
+            <option value="">Bedroom</option>
+            <option value="1">1BHK</option>
+            <option value="2">2BHK</option>
+            <option value="3">3BHK</option>
+            <option value="4">4BHK</option>
+            <option value="5">5BHK</option>
+            <option value="6">6BHK</option>
+            <option value="7">7BHK</option>
+            <option value="8">8BHK</option>
+            <option value="9">9BHK</option>
+            <option value="10">10BHK</option>
+          </select>
+          <select name="bathroom" id="bathroom">
+            <option value="">Bathrooms</option>
+            <option value="1">1 Bathroom</option>
+            <option value="2">2 Bathrooms</option>
+            <option value="3">3 Bathrooms</option>
+            <option value="4">4 Bathrooms</option>
+            <option value="5">5 Bathrooms</option>
+            <option value="6">6 Bathrooms</option>
+            <option value="7">7 Bathrooms</option>
+            <option value="8">8 Bathrooms</option>
+            <option value="9">9 Bathrooms</option>
+            <option value="10">10 Bathrooms</option>
+          </select>
+        </div>
+        <div class="sidebar">
+          <h2>Features</h2>
+          <label
+            ><input type="checkbox" value="Swimming_Pool" name="Features" />
+            Swimming Pool</label
+          >
+          <label
+            ><input type="checkbox" value="Garden" name="Features" />
+            Garden</label
+          >
+          <label
+            ><input type="checkbox" value="Balcony" name="Features" />
+            Balcony</label
+          >
+          <label
+            ><input type="checkbox" value="Air_Conditioning" name="Features" />
+            Air Conditioning</label
+          >
+          <label
+            ><input type="checkbox" value="Furnished" name="Features" />
+            Furnished</label
+          >
+          <label
+            ><input type="checkbox" value="Parking" name="Features" />
+            Parking</label
+          >
+        </div>
+        <button class="search-button" type="submit">Search</button>
+      </form>
+    </section>
+  </body>
+</html>
